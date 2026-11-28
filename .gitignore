@@ -1,0 +1,34 @@
+# Binaries
+**/bin/
+bin-int/
+
+# log files
+*.log
+
+# Visual Studio files and folder
+.vs/
+**.sln
+**.vcxproj
+**.vcxproj.filters
+**.vcxproj.user
+*.csproj
+*.csproj.user
+
+# Aux
+[dD]esktop.ini
+.DS_Store
+
+Makefile
+*.mk
+
+# Xcode files
+*.pbxproj
+*.xcworkspace
+*.xcworkspacedata
+*.xcuserstate
+*.xcsettings
+**/xcschemes
+**.gputrace
+
+# VS code
+.vscode/
