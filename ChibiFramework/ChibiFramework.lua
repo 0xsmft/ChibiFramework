@@ -3,13 +3,18 @@ project "ChibiFramework"
     cppdialect "C++23"
     staticruntime "Off"
     
-	targetdir ("../bin/" .. outputdir .. "/%{prj.name}")
-	objdir ("../bin-int/" .. outputdir .. "/%{prj.name}")
+    targetdir ("../bin/" .. outputdir .. "/%{prj.name}")
+    objdir ("../bin-int/" .. outputdir .. "/%{prj.name}")
 
     files 
     {
         "Source/**.h",
         "Source/**.cpp",
+    }
+
+    includedirs
+    {
+	"Source/%{prj.name}"
     }
 
     removefiles 
