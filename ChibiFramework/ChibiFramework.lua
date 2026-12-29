@@ -6,7 +6,17 @@ project "ChibiFramework"
     targetdir ("../bin/" .. outputdir .. "/%{prj.name}")
     objdir ("../bin-int/" .. outputdir .. "/%{prj.name}")
 
-    files 
+	pchsource "src/mftpch.cpp"
+
+	filter "action:xcode4"
+   		pchheader "src/mftpch.h"
+
+	filter "not action:xcode4"
+		pchheader "mftpch.h"
+	
+	filter {}
+	
+	files 
     {
         "Source/**.h",
         "Source/**.cpp",
@@ -14,8 +24,18 @@ project "ChibiFramework"
 
     includedirs
     {
-	"Source/%{prj.name}"
+		"Source/%{prj.name}",
+		"vendor/imgui",
+		"vendor/glfw/include",
+		"vendor/glm",
+		os.getenv('VULKAN_SDK') .. "/include/vulkan",
+		os.getenv('VULKAN_SDK') .. "/include",
     }
+
+	defines 
+	{
+		"GLM_ENABLE_EXPERIMENTAL"		
+	}
 
     removefiles 
 	{
