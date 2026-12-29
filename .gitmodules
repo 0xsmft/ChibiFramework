@@ -7,3 +7,4 @@
 [submodule "ChibiFramework/vendor/imgui"]
 	path = ChibiFramework/vendor/imgui
 	url = https://github.com/ocornut/imgui
+	branch = docking
